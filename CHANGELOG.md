@@ -8,6 +8,7 @@
 
 | Version | Date | Highlights |
 |---------|------|------------|
+| [0.17.12](#01712---2026-12-02) | 2026-12-02 | **Security fix**: cross-spawn 7.1.2 closes three command and argument injection advisories, and reading a SharePoint file no longer shuts the server down. |
 | [0.17.11](#01711---2026-11-27) | 2026-11-27 | **check_for_update, browser sign-in choice and paging flags**: a new `check_for_update` tool, a browser or device-code sign-in choice, desktop flow and work queue lists that say when more rows exist, Work IQ context tools, a current-environment scope for Copilot credit reads, preview agent hook tools, the optional `focused` discovery profile, and fixes for undelivered manual input, Flow API error detail and delete retries; 290 → 293 tools |
 | [0.17.10](#01710---2026-11-22) | 2026-11-22 | **Compact catalog by default**: 290 tools cover all 317 operations by grouping related reads, with `PA_MCP_TOOL_CATALOG=legacy` as the opt-out; MSAL and better-sqlite3 updates |
 | [0.17.9](#0179---2026-11-16) | 2026-11-16 | **AI Builder prompts and Copilot credit warnings**: four AI Builder prompt tools (inspect, publish versions, copy, run with readback); Copilot Studio tools warn once the tenant passes 80% of its monthly credits; run payloads return as compact JSON so less is cut off; security floors for hono, @hono/node-server and express-rate-limit; Microsoft sign-in libraries 7.2.2 (verified live). 317 tools. |
@@ -62,6 +63,22 @@
 | [0.7.6](#076---2026-04-23) | 2026-04-23 | Dataverse URL auto-resolution, flow run-ID validation, `$orderby` fix ([#6](https://github.com/rcb0727/powerplatform-mcp-docs/issues/6), [#7](https://github.com/rcb0727/powerplatform-mcp-docs/issues/7), [#8](https://github.com/rcb0727/powerplatform-mcp-docs/issues/8)) |
 
 Older releases are documented below in full.
+
+## [0.17.12] - 2026-12-02
+
+- **Security: cross-spawn 7.1.2.** The MCP SDK pulled in cross-spawn 7.0.6, which has two critical command injection advisories and a high argument injection advisory (CVE-2026-137197, CVE-2026-137198, CVE-2026-137199). An override now keeps it at 7.1.1 or later (7.1.2 installed). Development tooling also moves to minimatch 11.0.10 and glob 14.0.7 for their own advisories. No tool, input or output changes.
+
+- **Solution import state changes stay within the package.** Only cloud flows whose workflow IDs appear in the imported package are eligible for the post-import stop check. Other flows in the destination solution are left unchanged. Holding solutions and unreadable workflow metadata cause no flow-state writes.
+
+- **Compose secure-data validation matches the service.** `validate_flow` retains runtime settings and Switch branches, rejects secure outputs on Compose with the action path, and accepts secure inputs. Validated updates catch the same error before writing.
+
+- **Copilot publish errors retain supplied locations.** Diagnostics now include component IDs, topic/action references and expression positions when Microsoft supplies them. Free-form fields remain sanitized and bounded; formula source is not returned and absent locations are not inferred.
+
+- **Reading a SharePoint file no longer shuts the server down.** `get_sharepoint_file_content` closed the connection on every call: Graph answers the content request with a redirect, and dropping that redirect's unread body made undici report an abort that Node raised as an uncaught exception, so the server process exited. Every place that abandons a response body (redirects, error statuses, oversized or late replies: 49 calls across 22 API clients) now goes through one helper that discards it safely, so the same crash cannot follow any other HTTP error. A test now fails if code destroys a response body directly. No tool, input or output changes; the published package changes.
+
+- Update Vitest and its coverage tooling to 5.1.2. Runtime dependencies and MCP tool contracts are unchanged.
+
+- Update development tooling while retaining the verified runtime dependency versions. MCP tool contracts are unchanged.
 
 ## [0.17.11] - 2026-11-27
 
