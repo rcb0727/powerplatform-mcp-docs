@@ -8,6 +8,7 @@
 
 | Version | Date | Highlights |
 |---------|------|------------|
+| [0.17.13](#01713---2026-12-05) | 2026-12-05 | **undici security fix**: `undici` 8.12.4 → 8.14.1, closing 14 advisories (3 critical: CVE-2026-139849, CVE-2026-141996, CVE-2026-133890). Tool count unchanged at 293. |
 | [0.17.12](#01712---2026-12-02) | 2026-12-02 | **Security fix**: cross-spawn 7.1.2 closes three command and argument injection advisories, and reading a SharePoint file no longer shuts the server down. |
 | [0.17.11](#01711---2026-11-27) | 2026-11-27 | **check_for_update, browser sign-in choice and paging flags**: a new `check_for_update` tool, a browser or device-code sign-in choice, desktop flow and work queue lists that say when more rows exist, Work IQ context tools, a current-environment scope for Copilot credit reads, preview agent hook tools, the optional `focused` discovery profile, and fixes for undelivered manual input, Flow API error detail and delete retries; 290 → 293 tools |
 | [0.17.10](#01710---2026-11-22) | 2026-11-22 | **Compact catalog by default**: 290 tools cover all 317 operations by grouping related reads, with `PA_MCP_TOOL_CATALOG=legacy` as the opt-out; MSAL and better-sqlite3 updates |
@@ -63,6 +64,10 @@
 | [0.7.6](#076---2026-04-23) | 2026-04-23 | Dataverse URL auto-resolution, flow run-ID validation, `$orderby` fix ([#6](https://github.com/rcb0727/powerplatform-mcp-docs/issues/6), [#7](https://github.com/rcb0727/powerplatform-mcp-docs/issues/7), [#8](https://github.com/rcb0727/powerplatform-mcp-docs/issues/8)) |
 
 Older releases are documented below in full.
+
+## [0.17.13] - 2026-12-05
+
+- **Security: undici 8.14.1.** undici, the HTTP client the server uses for every Power Platform API call, moves from 8.12.4 to 8.14.1, and its floor in `dependencies` rises to `^8.14.1`. This closes three critical advisories (improper certificate validation and origin validation: CVE-2026-139849, CVE-2026-141996, CVE-2026-133890), eight high advisories (uncaught exceptions, unbounded allocation, an infinite loop, data authenticity and private data exposure: CVE-2026-139829, CVE-2026-137980, CVE-2026-137987, CVE-2026-135194, CVE-2026-129981, CVE-2026-138000, CVE-2026-139839) and three medium ones (CVE-2026-132045, CVE-2026-139823, CVE-2026-144348). 8.14.1 has the same Node.js floor and no new dependencies. The full test suite, which drives undici through its mock dispatcher, passes unchanged. No tool, input or output changes.
 
 ## [0.17.12] - 2026-12-02
 
