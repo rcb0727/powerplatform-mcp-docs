@@ -20,7 +20,7 @@ The handler, required fields, defaults, bounds, errors, pagination and result
 content stay the same. All writes, common flow tools and Canvas discovery tools
 retain their existing names. Feature selection applies in either profile.
 
-The full compact catalog has 293 tools, compared with 320 in legacy mode.
+The full compact catalog has 294 tools, compared with 321 in legacy mode.
 Both profiles remain within the reviewed payload limits. Tool count reduction
 alone does not measure tokens saved by client deferral. Native client tool
 search remains the larger opportunity for reducing loaded schemas.

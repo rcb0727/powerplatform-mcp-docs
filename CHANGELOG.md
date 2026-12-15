@@ -8,6 +8,7 @@
 
 | Version | Date | Highlights |
 |---------|------|------------|
+| [0.17.15](#01715---2026-12-15) | 2026-12-15 | **Security and Agent 365 catalog**: hono 4.13.27 (three CVEs), faster sign-in after a crashed process, and `manage_copilot_package` to approve, reject, activate or restore catalog packages |
 | [0.17.14](#01714---2026-12-10) | 2026-12-10 | **update_flow keeps untouched inputs**: updates send unchanged inputs back exactly as saved; tar-fs, MSAL and Agents SDK security updates |
 | [0.17.13](#01713---2026-12-05) | 2026-12-05 | **undici security fix**: `undici` 8.12.4 → 8.14.1, closing 14 advisories (3 critical: CVE-2026-139849, CVE-2026-141996, CVE-2026-133890). Tool count unchanged at 293. |
 | [0.17.12](#01712---2026-12-02) | 2026-12-02 | **Security fix**: cross-spawn 7.1.2 closes three command and argument injection advisories, and reading a SharePoint file no longer shuts the server down. |
@@ -65,6 +66,18 @@
 | [0.7.6](#076---2026-04-23) | 2026-04-23 | Dataverse URL auto-resolution, flow run-ID validation, `$orderby` fix ([#6](https://github.com/rcb0727/powerplatform-mcp-docs/issues/6), [#7](https://github.com/rcb0727/powerplatform-mcp-docs/issues/7), [#8](https://github.com/rcb0727/powerplatform-mcp-docs/issues/8)) |
 
 Older releases are documented below in full.
+
+## [0.17.15] - 2026-12-15
+
+- **Security: hono 4.13.27.** The MCP SDK's copy of hono 4.13.18 has three advisories fixed in 4.13.23: CVE-2026-150301 (GHSA-656w-x92q-369m, prototype pollution through the router), CVE-2026-150300 (GHSA-586x-c76g-h528, middleware bypass in `except()`) and CVE-2026-150302 (GHSA-mhwf-w6q6-q58w, path confusion on Bun). The hono override floor moves from 4.13.16 to 4.13.23, and 4.13.27 is installed. No tool, input or output changes.
+
+- **A token cache lockfile left empty by a crashed process no longer stalls sign-in.** The token cache library creates its lockfile empty and writes its process ID right after, so a process that exits in between leaves an empty lockfile that nothing removes. The server already cleared lockfiles whose process had exited, but it left empty ones alone, so every token read waited out the 15 second secure storage timeout and failed: startup took about 30 seconds, clients with a 30 second connect limit gave up, and tools reported no cached credentials. The server now removes an empty lockfile once it is more than 10 seconds old, far longer than a running process takes to write its ID, and still leaves new empty lockfiles and unrecognized content alone. No tool, input or output changes; the published package changes.
+
+- **Development tooling: typescript-eslint 8.75.0 and @types/node 26.6.12.** Lint and type definition updates only. No tool, input or output changes.
+
+- **One Agent 365 catalog tool for the latest Microsoft Graph changes.** `manage_copilot_package` approves, rejects, activates or restores an agent or app in the organisation catalog, chosen with `action`, so the four Graph actions add one tool. `approve` grants one user request and takes the request's version from the package itself, because Graph compares it literally. `reject` refuses a staged submission at a given version. `activate` activates an agent template with a policy template and says who may create instances from it. Without a policy template it lists the templates and changes nothing, and with one it reports every activation step, including missing permissions and policy results. A failure part way is reported as an unknown outcome, because activation is not transactional. `restore` brings back a soft-deleted package by the ID it kept, and leaves alone a package the catalog still shows. Fields that belong to another action are refused. Each change previews first and needs `confirmChange: true`, then reports a fresh read. Blocking stays with `set_copilot_package_blocked`. Package reads now include each package's individual requests. A refusal because of the package's current state (HTTP 409, 410 or 424) now names Graph's reason code. These calls use Graph beta, as Microsoft's reference pages document. They need a Microsoft Agent 365 licence and CopilotPackages.ReadWrite.All. Activation also needs a Global Administrator or AI Administrator.
+
+- **Development tooling: eslint 10.17.0.** Lint update only (Dependabot #148). No tool, input or output changes.
 
 ## [0.17.14] - 2026-12-10
 
