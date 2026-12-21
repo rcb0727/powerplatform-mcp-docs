@@ -8,6 +8,7 @@
 
 | Version | Date | Highlights |
 |---------|------|------------|
+| [0.17.16](#01716---2026-12-21) | 2026-12-21 | **Security**: semver 7.8.6 closes a ReDoS advisory (CVE-2026-137201) in the sign-in path |
 | [0.17.15](#01715---2026-12-15) | 2026-12-15 | **Security and Agent 365 catalog**: hono 4.13.27 (three CVEs), faster sign-in after a crashed process, and `manage_copilot_package` to approve, reject, activate or restore catalog packages |
 | [0.17.14](#01714---2026-12-10) | 2026-12-10 | **update_flow keeps untouched inputs**: updates send unchanged inputs back exactly as saved; tar-fs, MSAL and Agents SDK security updates |
 | [0.17.13](#01713---2026-12-05) | 2026-12-05 | **undici security fix**: `undici` 8.12.4 → 8.14.1, closing 14 advisories (3 critical: CVE-2026-139849, CVE-2026-141996, CVE-2026-133890). Tool count unchanged at 293. |
@@ -66,6 +67,12 @@
 | [0.7.6](#076---2026-04-23) | 2026-04-23 | Dataverse URL auto-resolution, flow run-ID validation, `$orderby` fix ([#6](https://github.com/rcb0727/powerplatform-mcp-docs/issues/6), [#7](https://github.com/rcb0727/powerplatform-mcp-docs/issues/7), [#8](https://github.com/rcb0727/powerplatform-mcp-docs/issues/8)) |
 
 Older releases are documented below in full.
+
+## [0.17.16] - 2026-12-21
+
+- **Security: semver 7.8.6.** The copy of semver 7.7.3 used by MSAL's token library (`jsonwebtoken`) and the keychain module's build helper has a regular expression denial of service, CVE-2026-137201 (GHSA-rfgr-cjwv-66j6, medium). A new `semver` override floor of 7.8.6 replaces it everywhere. No tool, input or output changes.
+
+- **Development tooling: typescript-eslint 8.76.0, prettier 3.10.3, rimraf 6.1.5 and tsx 4.23.16.** Lint, formatting and build helper updates only (Dependabot #151). No tool, input or output changes.
 
 ## [0.17.15] - 2026-12-15
 
