@@ -185,8 +185,10 @@ Edit the config file (create it if missing):
 | OS | Path |
 |----|------|
 | macOS | `~/Library/Application Support/Claude/claude_desktop_config.json` |
-| Windows | `%APPDATA%\Claude\claude_desktop_config.json` |
+| Windows | `%LOCALAPPDATA%\Claude-Data\claude_pzs8sxrjxfjjc\claude_desktop_config.json` if that folder exists, otherwise `%APPDATA%\Claude\claude_desktop_config.json` |
 | Linux | `~/.config/Claude/claude_desktop_config.json` |
+
+On Windows the file moved in newer versions of Claude, and older Microsoft Store style installs keep it in `%LOCALAPPDATA%\Packages\Claude_pzs8sxrjxfjjc\LocalCache\Roaming\Claude`. If the tools do not appear, run `powerautomate-mcp --client claude`: it adds the server to every Claude folder it finds. Then quit and reopen Claude.
 
 ```json
 {

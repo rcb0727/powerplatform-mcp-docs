@@ -11,7 +11,7 @@ Find the actual cause, then fix it.
 `get_runs` · `diagnose_flow` · `get_run_actions` · `get_run_action_repetitions` · `get_trigger_inputs` · `test_connection` · `preview_update` · `update_flow` · `resubmit_run`
 
 ## Sequence
-1. **`get_runs`** to find the failing run and see whether failures are constant or intermittent.
+1. **`get_runs`** to find the failing run and see whether failures are constant or intermittent. For a run on a known day, set `startedAfter` and `startedBefore` to read that window directly.
 2. **`diagnose_flow`** on that run. It drills to the failing action and returns the real API error, not a generic message.
 3. **`get_run_actions`** when you need each step's inputs and outputs. For a failure inside a loop, `get_run_action_repetitions` shows which iteration broke.
 4. **Check the connection** with `test_connection` if the error mentions auth, `401`, `403`, or an expired token. Connections silently expire after ~90 days of inactivity — a flow that "just stopped working" is usually this.
