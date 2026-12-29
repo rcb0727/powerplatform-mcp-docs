@@ -8,7 +8,7 @@
 
 | Version | Date | Highlights |
 |---------|------|------------|
-| [0.17.17](#01717---2026-12-28) | 2026-12-28 | **Run history and startup fixes**: `get_runs` reads any time window of a flow's history, several copies of the server can start at the same moment, Windows setup connects the copy of Claude Desktop you use, and numbers or objects in flow action text no longer fail the run |
+| [0.17.17](#01717---2026-12-28) | 2026-12-28 | **Run history and startup fixes**: look up flow runs from any date, plus fixes for Windows setup, flow text and startup |
 | [0.17.16](#01716---2026-12-21) | 2026-12-21 | **Security**: semver 7.8.6 closes a ReDoS advisory (CVE-2026-137201) in the sign-in path |
 | [0.17.15](#01715---2026-12-15) | 2026-12-15 | **Security and Agent 365 catalog**: hono 4.13.27 (three CVEs), faster sign-in after a crashed process, and `manage_copilot_package` to approve, reject, activate or restore catalog packages |
 | [0.17.14](#01714---2026-12-10) | 2026-12-10 | **update_flow keeps untouched inputs**: updates send unchanged inputs back exactly as saved; tar-fs, MSAL and Agents SDK security updates |
@@ -71,17 +71,15 @@ Older releases are documented below in full.
 
 ## [0.17.17] - 2026-12-28
 
-- **MSAL 7.2.5 and MCP SDK 1.32.3.** Dependabot patch updates to `@azure/msal-node` 7.2.5, `@azure/msal-node-extensions` 5.6.5 (`@azure/msal-common` 16.18.1) and `@modelcontextprotocol/sdk` 1.32.3. Verified live: a build with them signed in from the token cache and completed a Sandbox agent conversation, and the tool catalog is unchanged. No tool, input or output changes.
+**New**
+- Look up flow runs from any date, not just the latest 2,000.
 
-- **Development tooling: typescript-eslint 8.77.0 and rimraf 6.1.6.** Used only to lint and build the package; nothing that installs with it changes. No tool, input or output changes.
+**Fixed**
+- **Windows setup:** it now connects the copy of Claude Desktop you use. Tools missing? Update, run `powerautomate-mcp --client claude`, then quit and reopen Claude.
+- **Flow text:** numbers, true/false values and objects no longer make a run fail. Actions you already saved are not changed.
+- **Startup:** opening several AI sessions at once no longer stops the server from starting.
 
-- **`get_runs` can read any time window of a flow's run history.** New optional `startedAfter` and `startedBefore` take an ISO 8601 date (midnight UTC) or a date-time with its offset, combine with `status`, `top` and `fetchAll`, and are filtered by the service. Before, runs were read only from the newest back, up to 2,000: on a flow that runs every minute that is less than a day and a half, so a run from last week could not be found at all. When a read stops at that limit, the answer now gives the exact `startedBefore` value that continues from there. The text list also shows the date and time in UTC for each run; it used to show only a time of day in the server's local time zone, so runs from different days looked alike. Checked live in Sandbox on a flow that runs every minute: one hour from 18 days earlier came back complete (60 runs) in a single page. The service filters on the moment a run was created, up to a few seconds before the start time it reports, so the server applies both bounds again to the reported start time: no run is lost or listed twice between two adjoining windows. Calls that do not use the new parameters send the same request as before, and the structured result is unchanged.
-
-- **Setup on Windows now connects the copy of Claude Desktop you actually use.** Newer Windows versions of Claude keep their settings in `%LOCALAPPDATA%\Claude-Data`, and some older ones in the app package's own folder, but `--setup` and `--client claude` only wrote to `%APPDATA%\Claude`. Setup said "connected" and the tools never appeared. Both now add the server to every Claude settings folder already on the computer, list each file they changed, and report an error if any of them could not be written. `--doctor` counts Claude as connected only when all of those files have the server. A settings file saved with a byte order mark, which Windows PowerShell adds, is now read normally: before, it was treated as damaged, backed up and replaced, which dropped the other settings in it. If you installed on Windows and the tools are missing, update and run `powerautomate-mcp --client claude`, then quit and reopen Claude. macOS and Linux are unchanged. No tool, parameter or count changes.
-
-- **A number, true or false, or an object interpolated into the text of a flow action body no longer fails the run.** When `create_flow`, `update_flow` or `build_flow` saves an HTTP, Response or other action whose `body` is an object holding `@{...}` expressions, the server rewrites the body into one run time JSON expression and escapes each interpolated value with `replace()`. `replace()` accepts only text, so a value such as `"Total @{length(...)} devices"` saved fine and then failed at run time with "The template language function 'replace' expects its first parameter 'string' to be a string. The provided value is of type 'Integer'", often on the first real send because a dry run skipped that branch. Each interpolated value is now converted with `string()` before it is escaped, which is what `@{...}` interpolation does by itself: a number becomes its digits, true becomes True, null becomes empty text, an object becomes its JSON, and text is unchanged. Separately, a double quote or backslash written inside an interpolated expression, such as `@{json('{"a":1}')}`, was saved in its JSON-escaped form and failed at run time with "the 'json' parameter is not valid"; the expression is now saved as written. Standalone values such as `"@length(...)"` keep their type as before. Both failures were reproduced and the fixes confirmed in Sandbox through the built server, with test flows that were deleted afterwards. Only newly saved or changed action bodies are affected: actions already saved are left exactly as they are. No tool, parameter or count changes.
-
-- **Several copies of the server started at the same moment now all start.** Before, all but one could stop with "Failed to initialize token cache ... An unknown error occurred", for example when an AI app opened several sessions at once. Each copy checked secure storage by saving, reading and deleting the same test entry, so they broke each other's check. Each copy now uses a test entry of its own. The check is as strict as before, and your saved sign-in is not touched.
+**Also:** routine library updates.
 
 ## [0.17.16] - 2026-12-21
 
