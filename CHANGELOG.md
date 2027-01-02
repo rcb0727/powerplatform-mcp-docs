@@ -8,6 +8,7 @@
 
 | Version | Date | Highlights |
 |---------|------|------------|
+| [0.17.18](#01718---2027-01-02) | 2027-01-02 | **What's new link**: the update check now links to what changed in each release |
 | [0.17.17](#01717---2026-12-28) | 2026-12-28 | **Run history and startup fixes**: look up flow runs from any date, plus fixes for Windows setup, flow text and startup |
 | [0.17.16](#01716---2026-12-21) | 2026-12-21 | **Security**: semver 7.8.6 closes a ReDoS advisory (CVE-2026-137201) in the sign-in path |
 | [0.17.15](#01715---2026-12-15) | 2026-12-15 | **Security and Agent 365 catalog**: hono 4.13.27 (three CVEs), faster sign-in after a crashed process, and `manage_copilot_package` to approve, reject, activate or restore catalog packages |
@@ -68,6 +69,13 @@
 | [0.7.6](#076---2026-04-23) | 2026-04-23 | Dataverse URL auto-resolution, flow run-ID validation, `$orderby` fix ([#6](https://github.com/rcb0727/powerplatform-mcp-docs/issues/6), [#7](https://github.com/rcb0727/powerplatform-mcp-docs/issues/7), [#8](https://github.com/rcb0727/powerplatform-mcp-docs/issues/8)) |
 
 Older releases are documented below in full.
+
+## [0.17.18] - 2027-01-02
+
+**New**
+- Ask whether an update is available and the answer now links to what changed in each release, so you can read it before you update.
+
+**Also:** routine updates to the tools we build with. Nothing you install changes because of them.
 
 ## [0.17.17] - 2026-12-28
 
